@@ -1,0 +1,19 @@
+---
+layout: layouts/page.njk
+permalink: /practice.html
+title: 佛法智慧与日常实践
+eyebrow: 05 / LIFE · 生活中的佛法
+intro: 从情绪、关系、执着与变化中，练习觉察与慈悲。
+navKey: practice
+scripts: ["/assets/js/home.js"]
+---
+<section class="wrap narrow" style="padding-top:20px">
+  <form class="searchbar" id="search-form" role="search" hidden><input id="search" type="search" aria-label="搜索"></form>
+  <div class="article-grid" style="grid-template-columns:1fr">
+    {%- set items = samples | whereEq("cat", "日常实践") %}{% include "partials/samples.njk" %}
+  </div>
+  <p id="empty" hidden></p>
+  <p style="text-align:center;margin-top:30px"><a class="btn alt" href="{{ '/journal.html' | rel(page.url) }}">前往观心手札 · 互动练习</a></p>
+  <p class="source" style="text-align:center">以上是现代生活反思练习，不是经文原句，也不替代心理健康专业支持。</p>
+</section>
+{% include "partials/reader-dialog.njk" %}

@@ -1,0 +1,22 @@
+# 提灯 · THE ENLIGHTEN 本地版本库（2026-11-30 建立，容熙批准：只建本地仓库，不建远程、不 push、不 deploy）
+
+# 依赖与构建输出：可由 site/ 中 npm ci + npm run build 重新生成
+node_modules/
+site/_site/
+
+# 打包文件：都是构建结果或预览包的副本，可重新生成
+*.zip
+
+# 验收截图：体积大（约 100 MB），只作审阅证据，保留在项目文件夹中，不进入版本库
+review/**/*.png
+review/**/*.jpg
+review/**/*.webp
+
+# 系统与本机文件
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.*
+*.pem
+*.key

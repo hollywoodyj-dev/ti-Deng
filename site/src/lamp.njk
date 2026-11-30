@@ -1,0 +1,158 @@
+---
+layout: layouts/base.njk
+permalink: /lamp.html
+title: 成为提灯人
+description: 亮灯是自愿的象征性体验，无需注册、付款或提交个人资料。
+noindex: true
+eleventyExcludeFromCollections: true
+hideFloatJournal: true
+navKey: community
+bodyClass: lamp-page
+scripts: ["/assets/js/lamp.js"]
+---
+{#-
+  成为提灯人 · 阶段 A 本地预览（容熙 2026-11-25 批准预览，未授权上线）
+  · 文案逐字依据《成为提灯人 v1.0》及修订决定 v1.1（2026-11-25）；按钮与状态提示以外不增写正文。
+  · v1.1：分享模板「佛教义理」→「佛法义理」（仅此一处）；卡片删去重复的品牌名与标语（Logo 内已有）；新增分享使用提示。
+  · draft / noindex；不进 sitemap（eleventyExcludeFromCollections）、不进主导航。
+  · 不保存、不上传任何内容：无 localStorage / sessionStorage / IndexedDB / Cookie，无服务端接口，无计数器。
+  · 分享链接只取 SITE_URL；未设置时不附网址。
+-#}
+<link rel="stylesheet" href="{{ '/assets/css/lamp.css' | rel(page.url) }}">
+<script>document.documentElement.classList.add("lamp-js");</script>
+
+<div class="status-banner lamp-banner"><p class="note"><strong>编辑说明：</strong>本页为内部预览，尚未公开，不收录于搜索引擎。</p></div>
+
+<div class="lamp" data-lamp data-site-url="{{ site.url }}" data-heart-url="{{ '/heart-sutra.html' | rel(page.url) }}" data-logo="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}">
+
+  <header class="lamp-head">
+    <p class="lamp-brand">提灯 · THE ENLIGHTEN</p>
+    <h1>成为提灯人</h1>
+    <p class="lamp-motto"><em>以法为灯 · 如实照见</em></p>
+  </header>
+
+  {#- 01 -#}
+  <section class="lamp-step" data-step="1" aria-labelledby="lamp-h1">
+    <span class="eyebrow">01</span>
+    <h2 id="lamp-h1" tabindex="-1">一盏灯，一份心意</h2>
+    <p>提灯人，不是一个头衔，也不代表修行的深浅。</p>
+    <p>它只是一个简单的心愿：</p>
+    <p class="lamp-lines">愿意在学习中，多一点如实的看见；<br>愿意在生活里，多一点理解与慈悲；<br>也愿意在适当的时候，将一份有益的智慧分享给需要的人。</p>
+    <p>不需要任何资格，也没有必须完成的承诺。</p>
+    <p>如果愿意，就从点亮一盏小灯开始。</p>
+    <div class="btn-row lamp-nav"><button type="button" class="btn" data-go="2">开始亮灯</button></div>
+  </section>
+
+  {#- 02 -#}
+  <section class="lamp-step" data-step="2" aria-labelledby="lamp-h2">
+    <span class="eyebrow">02</span>
+    <h2 id="lamp-h2" tabindex="-1">静心一刻（可跳过）</h2>
+    <p>此刻，不必急着去往哪里。</p>
+    <p>如果愿意，可以感受一次呼吸。</p>
+    <p>气息进来，气息出去。</p>
+    <p>听见周围的声音，感受身体与此刻的接触。</p>
+    <p>不需要进入任何特别的状态。</p>
+    <p>只需要知道：此刻，我在这里。</p>
+    <div class="btn-row lamp-nav"><button type="button" class="btn" data-go="3">继续</button><button type="button" class="btn alt" data-go="3">跳过</button></div>
+  </section>
+
+  {#- 03 -#}
+  <section class="lamp-step" data-step="3" aria-labelledby="lamp-h3">
+    <span class="eyebrow">03</span>
+    <h2 id="lamp-h3" tabindex="-1">提灯人的四个心愿（可跳过）</h2>
+    <p class="lamp-lines lamp-wishes">愿我如实学习，不轻信，也不轻慢。<br>愿我善待自己，也善待身边的人。<br>愿我把所学的智慧，带回日常的一念一行。<br>愿我在因缘适当时，将有益的理解分享给需要的人。</p>
+    <p>这些心愿，可以默念，也可以略过。</p>
+    <p>它们不是誓约，而是一份温柔的提醒。</p>
+    <div class="btn-row lamp-nav"><button type="button" class="btn" data-go="4">继续</button><button type="button" class="btn alt" data-go="4">跳过</button></div>
+  </section>
+
+  {#- 04 -#}
+  <section class="lamp-step" data-step="4" aria-labelledby="lamp-h4">
+    <span class="eyebrow">04</span>
+    <h2 id="lamp-h4" tabindex="-1">点亮一盏灯</h2>
+    <button type="button" class="lamp-light" data-light aria-pressed="false" aria-describedby="lamp-touch">
+      <span class="lamp-glow" aria-hidden="true"></span>
+      <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498" alt="点亮一盏灯（提灯官方标识）"></picture>
+    </button>
+    <p id="lamp-touch" class="lamp-touch" data-before-lit>轻触灯盏，为自己点亮一盏灯。</p>
+    <div class="lamp-after" data-after-lit>
+      <p>灯已亮起。</p>
+      <p>这只是一个象征性的开始。</p>
+      <p>真正的灯，不在这一刻的光亮里，而在往后每一次愿意停下来、看清楚、善待生命的时刻。</p>
+      <p>愿这份光明，与你同行。</p>
+      <div class="btn-row lamp-nav"><button type="button" class="btn" data-go="5">继续</button></div>
+    </div>
+  </section>
+
+  {#- 05 -#}
+  <section class="lamp-step" data-step="5" aria-labelledby="lamp-h5">
+    <span class="eyebrow">05</span>
+    <h2 id="lamp-h5" tabindex="-1">卡片上的称呼（可选）</h2>
+    <p><label for="lamp-name">你希望在这张卡片上留下什么称呼？</label></p>
+    <p>可以是名字、昵称，也可以留空。</p>
+    <input id="lamp-name" class="lamp-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" data-name>
+    <p class="source">称呼只用于本次在浏览器里生成卡片；网站不会主动保存或上传。</p>
+    <p class="source">如果选择分享卡片，卡片上的称呼也会被接收者看到。</p>
+    <div class="btn-row lamp-nav"><button type="button" class="btn" data-go="6">继续</button><button type="button" class="btn alt" data-go="6" data-clear-name>跳过</button></div>
+  </section>
+
+  {#- 06 -#}
+  <section class="lamp-step" data-step="6" aria-labelledby="lamp-h6">
+    <span class="eyebrow">06</span>
+    <h2 id="lamp-h6" tabindex="-1">我的提灯人卡</h2>
+    <figure class="lamp-card" data-card>
+      <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498" alt="提灯官方标识"></picture>
+      <p class="card-title"><strong>提灯人</strong></p>
+      <p class="card-name" data-card-name hidden></p>
+      <p class="card-date">于 <span data-card-date>{读者本地日期}</span> 亮灯</p>
+    </figure>
+    <p class="lamp-note">这是一份心意，不是修行资格或宗教身份的证明。</p>
+    <div class="btn-row lamp-nav lamp-actions">
+      <button type="button" class="btn" data-save>保存卡片</button>
+      <button type="button" class="btn alt" data-share>分享提灯</button>
+      <a class="btn alt" href="{{ '/heart-sutra.html' | rel(page.url) }}">继续读《心经》</a>
+    </div>
+    <p class="source lamp-share-hint">「分享提灯」会分享网站介绍和链接，不包含卡片图片。如想分享卡片，可先保存卡片，再从相册发送。</p>
+    <div class="lamp-share-fallback" data-share-fallback hidden>
+      <label for="lamp-share-text" class="source">分享文字（可复制后贴到任何地方）</label>
+      <textarea id="lamp-share-text" rows="8" readonly data-share-text></textarea>
+      <div class="btn-row"><button type="button" class="btn alt" data-copy>复制分享文字</button></div>
+    </div>
+    <p class="source lamp-status" role="status" aria-live="polite" data-status></p>
+    <p class="lamp-next"><button type="button" class="lamp-link" data-go="7">继续 →</button></p>
+  </section>
+
+  {#- 07 -#}
+  <section class="lamp-step" data-step="7" aria-labelledby="lamp-h7">
+    <span class="eyebrow">07</span>
+    <h2 id="lamp-h7" tabindex="-1">灯在人间</h2>
+    <p>谢谢你愿意在这里点亮一盏灯。</p>
+    <p>愿我们学习佛法，不只是为了懂得更多道理，也为了在真实生活中，多一点清明、理解与慈悲。</p>
+    <p>你不需要做任何承诺。</p>
+    <p>如果有一天，这里的一篇文章、一句话或一个练习，恰好帮助了你，也欢迎你把它分享给另一个人。</p>
+    <p class="lamp-pass">一灯照见，一灯相传。</p>
+    <p class="lamp-sign"><strong>提灯 · THE ENLIGHTEN</strong><br>以法为灯 · 如实照见。</p>
+    <div class="btn-row lamp-nav"><a class="btn" href="{{ '/heart-sutra.html' | rel(page.url) }}">继续读《心经》</a></div>
+  </section>
+
+  <nav class="lamp-exit" aria-label="离开或返回" data-exit>
+    <button type="button" class="lamp-link" data-back>← 返回上一步</button>
+    <a class="lamp-link" href="{{ '/' | rel(page.url) }}">稍后再来</a>
+  </nav>
+
+  <aside class="lamp-notice" aria-label="页面说明">
+    <hr>
+    <p><strong>页面说明</strong></p>
+    <p>亮灯是自愿的象征性体验，不代表皈依、修行成就或任何宗教身份。无需注册、付款或提交个人资料。</p>
+    <p>本页不主动保存或上传仪式中填写的称呼及生成的卡片。分享与保存由读者自行发起。网站访问日志及其他信息处理以网站隐私说明为准。</p>
+  </aside>
+
+  {#- 分享提灯｜预设文字（v1.0 逐字；{正式网站链接} 由 SITE_URL 替换，未设置时省略） -#}
+  <template data-share-template>我发现了「提灯 · THE ENLIGHTEN」，一个免费的佛法学习网站。
+
+这里从《心经》开始，尝试把经典原文、佛法义理、历史背景和现代生活诠释清楚地呈现出来。
+
+如果你也对生命智慧感兴趣，欢迎来看看。
+
+以法为灯 · 如实照见。</template>
+</div>

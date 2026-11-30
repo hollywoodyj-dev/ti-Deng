@@ -1,0 +1,53 @@
+--- v10/lamp.js	2026-11-25 15:22:14.689356802 +0000
++++ v11/lamp.js	2026-11-25 15:22:42.568700389 +0000
+@@ -109,36 +109,29 @@
+ 
+     const name = currentName();
+     const logo = await loadLogo();
+-    const lw = 640, lh = Math.round(lw * logo.naturalHeight / logo.naturalWidth);
+-    // 版面整体垂直居中
+-    const blockH = lh + 40 + 30 + 70 + 110 + (name ? 80 : 0) + 90 + 70;
++    const lw = 720, lh = Math.round(lw * logo.naturalHeight / logo.naturalWidth);
++    // 版面整体垂直居中：Logo、提灯人、可选称呼、亮灯日期（v1.1：不再另写品牌名与标语，Logo 内已有）
++    const gapLogo = 70, titleH = 110, nameH = name ? 90 : 0, dateH = 90;
++    const blockH = lh + gapLogo + titleH + nameH + dateH;
+     let y = Math.round((H - blockH) / 2);
+     ctx.drawImage(logo, (W - lw) / 2, y, lw, lh);
+-    y += lh + 40;
++    y += lh + gapLogo;
+ 
+     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+-    ctx.fillStyle = "#a07a43"; ctx.font = `600 30px ${SANS}`;
+-    spaced(ctx, "提灯 · THE ENLIGHTEN", W / 2, y + 30, 7);
+-    y += 30 + 70;
+-
+-    ctx.fillStyle = "#293b38"; ctx.font = `600 92px ${SERIF}`;
+-    spaced(ctx, "提灯人", W / 2, y + 80, 28);
+-    y += 110;
++    ctx.fillStyle = "#293b38"; ctx.font = `600 100px ${SERIF}`;
++    spaced(ctx, "提灯人", W / 2, y + 88, 30);
++    y += titleH;
+ 
+     if (name) {
+-      ctx.font = `52px ${SERIF}`;
+-      let size = 52;
++      let size = 54;
++      ctx.font = `${size}px ${SERIF}`;
+       while (ctx.measureText(name).width > W - 240 && size > 30) { size -= 2; ctx.font = `${size}px ${SERIF}`; }
+-      ctx.fillText(name, W / 2, y + 60);
+-      y += 80;
++      ctx.fillText(name, W / 2, y + 66);
++      y += nameH;
+     }
+ 
+-    ctx.fillStyle = "#64716c"; ctx.font = `36px ${SERIF}`;
+-    ctx.fillText(`于 ${today()} 亮灯`, W / 2, y + 70);
+-    y += 90;
+-
+-    ctx.fillStyle = "#a07a43"; ctx.font = `36px ${SERIF}`;
+-    spaced(ctx, "以法为灯 · 如实照见", W / 2, y + 50, 6);
++    ctx.fillStyle = "#64716c"; ctx.font = `38px ${SERIF}`;
++    ctx.fillText(`于 ${today()} 亮灯`, W / 2, y + 74);
+ 
+     return new Promise((resolve, reject) => {
+       try { c.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), "image/png"); }

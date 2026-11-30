@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ec">
+{%- set t = seoTitle or title %}
+{%- set fullTitle = (t + "｜" + site.name + " · The Enlighten") if t else (site.name + " · The Enlighten｜以法为灯，如实照见") %}
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ description or site.description }}">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+{%- if site.url %}<link rel="canonical" href="{{ page.url | absUrl(site.url) }}">{% endif %}
+<meta property="og:site_name" content="提灯 · THE ENLIGHTEN">
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
+<meta property="og:locale" content="zh_CN">
+{%- if site.url %}<meta property="og:image" content="{{ '/assets/img/tideng-logo-official-1200.jpg' | absUrl(site.url) }}">{% endif %}
+<link rel="icon" href="{{ '/assets/img/tideng-logo-official-768.jpg' | rel(page.url) }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | rel(page.url) }}">
+{%- if jsonld %}<script type="application/ld+json">{{ jsonld | json | safe }}</script>{% endif %}
+</head>
+<body class="{{ bodyClass }}">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="{{ '/' | rel(page.url) }}">提灯<small>THE ENLIGHTEN</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      {%- for item in site.nav %}
+      <a href="{{ item.url | rel(page.url) }}"{% if navKey == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+  {%- if showProgress %}<div class="progress" aria-hidden="true"><span id="read-progress"></span></div>{% endif %}
+</header>
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <strong>提灯 · THE ENLIGHTEN</strong>
+  <div>以法为灯 · 如实照见</div>
+  <div>公益学习 · 开放阅读 · 尊重经典 · 独立思考</div>
+  <nav aria-label="页脚导航">
+    <a href="{{ '/' | rel(page.url) }}">首页</a>
+    {%- for item in site.nav %}<a href="{{ item.url | rel(page.url) }}">{{ item.label }}</a>{% endfor %}
+  </nav>
+  <div style="margin-top:10px">© {{ site.year }} 提灯 · 网站预览版，尚未正式上线</div>
+</footer>
+{%- if not hideFloatJournal %}
+<a class="float-journal" href="{{ (floatJournalHref or '/journal.html') | rel(page.url) }}">✦ 观心手札</a>
+{%- endif %}
+<script src="{{ '/assets/js/site.js' | rel(page.url) }}" defer></script>
+{%- for s in scripts %}<script src="{{ s | rel(page.url) }}" defer></script>{% endfor %}
+</body>
+</html>

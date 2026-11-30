@@ -1,0 +1,47 @@
+通过 | 320px 卡片页无横向滚动
+通过 | 320px 无横向滚动
+通过 | 320px 无脚本错误
+通过 | 375px 卡片页无横向滚动
+通过 | 375px 无横向滚动
+通过 | 375px 无脚本错误
+通过 | 390px 卡片页无横向滚动
+通过 | 390px 无横向滚动
+通过 | 390px 无脚本错误
+通过 | 初始只显示第 01 步
+通过 | 点灯前：后续文字隐藏
+通过 | 光晕渐亮（动画） | 0→0.21→1
+通过 | 点灯后显示文字
+通过 | 返回上一步可用
+通过 | 卡片不再另写品牌名与标语
+通过 | 卡片保留 Logo、提灯人、称呼、日期
+通过 | 分享提示可见且说明不含卡片图片 | 「分享提灯」会分享网站介绍和链接，不包含卡片图片。如想分享卡片，可先保存卡片，再从相册发送。
+通过 | 卡片显示称呼
+通过 | 卡片显示本地日期 | 2026年11月26日
+通过 | 保存卡片：下载 PNG | download 1080×1350
+通过 | 不支持 Web Share 时显示分享文字
+通过 | 分享文案为「佛法义理」，无「佛教」
+通过 | 未设 SITE_URL 时不附网址
+通过 | 提示正式网址未设定
+通过 | 复制分享文字
+通过 | 无 localStorage / sessionStorage | {"ls":0,"ss":0,"ck":"","idb":0}
+通过 | 无 Cookie、无 IndexedDB
+通过 | 无外部网络请求
+通过 | 无上传（只有 GET 请求）
+通过 | 称呼未出现在任何请求中
+本页全部请求：/lamp.html  /assets/css/main.css  /assets/css/lamp.css  /assets/img/tideng-logo-transparent-768.webp  /assets/js/site.js  /assets/js/lamp.js  /assets/img/tideng-logo-transparent-768.png
+通过 | 刷新后回到第 01 步
+通过 | 刷新后称呼清空
+通过 | 流程无脚本错误
+通过 | 「跳过」会清除已填称呼
+通过 | 无称呼卡片可保存
+通过 | 减少动态：立即点亮，无过渡 | {"glow":"1","trans":"0s","after":true,"anim":"none"}
+通过 | 支持 Web Share 时调用系统分享 | "。\n\n以法为灯 · 如实照见。\n\nhttps://tideng.example/"
+通过 | 调用系统分享时不显示备用框
+通过 | 关闭 JavaScript 时七步全部可读 | 7
+通过 | 回归 index.html：有提灯社区导航链接
+通过 | 回归 heart-sutra.html：有提灯社区导航链接
+通过 | 回归 heart-sutra/05.html：有提灯社区导航链接
+通过 | 回归 heart-sutra/11.html：有提灯社区导航链接
+通过 | 回归 journal.html：有提灯社区导航链接
+通过 | 回归 about.html：有提灯社区导航链接
+通过 | 回归页面无脚本错误

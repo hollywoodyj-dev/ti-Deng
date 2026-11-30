@@ -1,0 +1,41 @@
+--- v10/lamp.njk	2026-11-25 15:22:14.688209646 +0000
++++ v11/lamp.njk	2026-11-25 15:22:42.568643616 +0000
+@@ -11,7 +11,8 @@
+ ---
+ {#-
+   成为提灯人 · 阶段 A 本地预览（容熙 2026-11-25 批准预览，未授权上线）
+-  · 文案逐字依据《成为提灯人 v1.0》；按钮以外不增写正文。
++  · 文案逐字依据《成为提灯人 v1.0》及修订决定 v1.1（2026-11-25）；按钮与状态提示以外不增写正文。
++  · v1.1：分享模板「佛教义理」→「佛法义理」（仅此一处）；卡片删去重复的品牌名与标语（Logo 内已有）；新增分享使用提示。
+   · draft / noindex；不进 sitemap（eleventyExcludeFromCollections）、不进主导航。
+   · 不保存、不上传任何内容：无 localStorage / sessionStorage / IndexedDB / Cookie，无服务端接口，无计数器。
+   · 分享链接只取 SITE_URL；未设置时不附网址。
+@@ -100,11 +101,9 @@
+     <h2 id="lamp-h6" tabindex="-1">我的提灯人卡</h2>
+     <figure class="lamp-card" data-card>
+       <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498" alt="提灯官方标识"></picture>
+-      <p class="card-brand"><strong>提灯 · THE ENLIGHTEN</strong></p>
+       <p class="card-title"><strong>提灯人</strong></p>
+       <p class="card-name" data-card-name hidden></p>
+       <p class="card-date">于 <span data-card-date>{读者本地日期}</span> 亮灯</p>
+-      <p class="card-motto"><em>以法为灯 · 如实照见</em></p>
+     </figure>
+     <p class="lamp-note">这是一份心意，不是修行资格或宗教身份的证明。</p>
+     <div class="btn-row lamp-nav lamp-actions">
+@@ -112,6 +111,7 @@
+       <button type="button" class="btn alt" data-share>分享提灯</button>
+       <a class="btn alt" href="{{ '/heart-sutra.html' | rel(page.url) }}">继续读《心经》</a>
+     </div>
++    <p class="source lamp-share-hint">「分享提灯」会分享网站介绍和链接，不包含卡片图片。如想分享卡片，可先保存卡片，再从相册发送。</p>
+     <div class="lamp-share-fallback" data-share-fallback hidden>
+       <label for="lamp-share-text" class="source">分享文字（可复制后贴到任何地方）</label>
+       <textarea id="lamp-share-text" rows="8" readonly data-share-text></textarea>
+@@ -149,7 +149,7 @@
+   {#- 分享提灯｜预设文字（v1.0 逐字；{正式网站链接} 由 SITE_URL 替换，未设置时省略） -#}
+   <template data-share-template>我发现了「提灯 · THE ENLIGHTEN」，一个免费的佛法学习网站。
+ 
+-这里从《心经》开始，尝试把经典原文、佛教义理、历史背景和现代生活诠释清楚地呈现出来。
++这里从《心经》开始，尝试把经典原文、佛法义理、历史背景和现代生活诠释清楚地呈现出来。
+ 
+ 如果你也对生命智慧感兴趣，欢迎来看看。
+ 

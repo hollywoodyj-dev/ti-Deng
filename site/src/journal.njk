@@ -1,0 +1,33 @@
+---
+layout: layouts/page.njk
+permalink: /journal.html
+title: 观心手札
+heading: 观心手札
+eyebrow: REFLECTION JOURNAL · 互动练习
+intro: 每篇文章对应一份练习。不需要写得完整，也没有标准答案。<br>所有内容只留在你自己的设备上。
+navKey: journal
+hideFloatJournal: true
+scripts: ["/assets/js/journal.js"]
+---
+{%- set series = collections.heartSutra %}
+<section class="wrap narrow" style="padding-top:20px">
+  <div class="section-top"><span class="eyebrow">PRACTICES</span><h2>练习目录</h2><p>标有「已保存草稿」的练习，表示此浏览器中有你写过的内容。</p></div>
+  <div class="list">
+    {%- for a in series %}
+    <a class="row-card{{ ' is-pending' if a.data.status == 'placeholder' }}" href="{{ a.url | rel(page.url) }}#journal"><span class="no">{{ a.data.number | pad2 }}</span><div><h3>《心经》第 {{ a.data.number | pad2 }} 篇{{ "｜" + a.data.journal.title if a.data.journal and a.data.journal.title else "" }}</h3><p>{{ a.data.title or "练习题目待提供 · 可先自由书写" }}</p></div><span class="pill journal-saved" data-practice-key="heart-sutra-{{ a.data.number | pad2 }}" hidden>已保存草稿</span></a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap narrow" style="padding-top:10px" data-journal-hub>
+  <div class="section-top"><span class="eyebrow">ON THIS DEVICE</span><h2>本机保存的手札</h2><p>只在当前浏览器中读取，不会发送到任何服务器。</p></div>
+  <div class="chapter">
+    <ul data-saved-list><li class="muted">正在读取……</li></ul>
+    <div class="journal-actions">
+      <button type="button" data-hub="export">导出全部为 TXT</button>
+      <button type="button" class="secondary" data-hub="clear">清除本机全部手札</button>
+    </div>
+    <div class="journal-status" role="status" aria-live="polite" data-hub-status></div>
+    <p class="journal-disclaimer">隐私提示：本练习无需注册，页面不会主动将输入发送至服务器。勾选后仅使用当前浏览器的本地存储保存草稿；共享设备上请取消勾选并清空。清除浏览器数据也会删除草稿。练习属于现代反思工具，不是佛教证悟评估，也不替代心理治疗；如感到不适，可以随时停止。</p>
+  </div>
+</section>

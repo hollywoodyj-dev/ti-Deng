@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+permalink: /diamond-sutra.html
+title: 《金刚经》现代诠释专题（建设中）
+description: 《金刚般若波罗蜜经》现代诠释专题目录（建设中）：四卷规划，正文在审核后逐篇接入。
+navKey: library
+# 收录规则：专题仍在建设，全部页面 noindex，不进入 sitemap（Phase 01 · 2026-11-29）
+status: placeholder
+noindex: true
+scripts: ["/assets/js/home.js"]
+---
+{#- 《金刚经》专题首页（Phase 01：只建立目录架构；卷名与篇数取自 Implementation Brief v1.0，见 _data/diamondSutra.js）。
+    沿用《心经》专题页的版式与样式类名，不新增共享样式。改版前的预留页备份在 review/diamond-sutra/phase-01/。 -#}
+{%- set ds = diamondSutra %}
+{%- set arts = collections.diamondSutra or [] %}
+<div class="page-intro">
+  <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img class="intro-logo" alt="提灯 The Enlighten 正式标识" src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498"></picture>
+  <span class="eyebrow">提灯 · 经典藏书阁 / 第二部</span>
+  <h1>{{ ds.name }}</h1>
+  <p>《金刚经》现代诠释专题正在筹备中。正式文章将沿用《心经》专题的阅读结构，在审核后逐篇发布。</p>
+  <div><span class="pill status-placeholder">建设中 · 目录架构预览</span><span class="pill">四卷 · 规划 {{ ds.total }} 篇</span></div>
+</div>
+
+<div class="status-banner"><p class="note"><strong>编辑说明：</strong>本专题目前只建立了目录架构。各卷篇目标题与正文由内容编辑方逐篇提供，按原稿接入并审核后才会开放阅读；尚未接入的篇目显示为「整理中」，网站不预先撰写或补写。</p></div>
+
+<section class="wrap narrow" id="guide" style="padding-top:10px">
+  <div class="section-top"><span class="eyebrow">GUIDE · 导读与原典</span><h2>阅读入口</h2></div>
+  <div class="list">
+    {%- for p in ds.pages %}{% if p.key == "guide" or p.key == "original-text" %}
+    <a class="row-card is-pending" href="{{ p.url | rel(page.url) }}"><span class="no">{{ "导读" if p.key == "guide" else "原典" }}</span><div><h3>{{ p.title }}</h3><p>{{ p.desc }}</p></div><span class="pill status-placeholder">整理中</span></a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap narrow" id="volumes" style="padding-top:30px">
+  <div class="section-top">
+    <span class="eyebrow">VOLUMES · 4</span>
+    <h2>四卷目录</h2>
+    <p>共规划 {{ ds.total }} 篇 · 已接入 {{ arts.length }} 篇 · 其余整理中</p>
+  </div>
+  <div class="list">
+    {%- for v in ds.volumes %}
+    {%- set got = arts | whereEq("data.volume", v.volume) %}
+    <a class="row-card" href="{{ v.url | rel(page.url) }}"><span class="no">{{ v.volume | pad2 }}</span><div><h3>{{ v.label }} · {{ v.title }}</h3><p>共 {{ v.count }} {{ v.unit }} · 已接入 {{ got.length }} · 查看本卷目录</p></div><span class="pill status-placeholder">整理中</span></a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap narrow" id="resources" style="padding-top:30px">
+  <div class="section-top"><span class="eyebrow">RESOURCES · 辅助资料</span><h2>名相与文献</h2></div>
+  <div class="list">
+    {%- for p in ds.pages %}{% if p.key == "glossary" or p.key == "references" %}
+    <a class="row-card is-pending" href="{{ p.url | rel(page.url) }}"><span class="no">{{ "名相" if p.key == "glossary" else "文献" }}</span><div><h3>{{ p.title }}</h3><p>{{ p.desc }}</p></div><span class="pill status-placeholder">整理中</span></a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+{#- 原有首版阅读示范（来自 samples.json，原样保留） -#}
+<section class="wrap narrow" id="sample" style="padding-top:30px">
+  <div class="section-top"><span class="eyebrow">SAMPLE · 首版阅读示范</span><h2>一句经文的阅读示范</h2></div>
+  <div class="pending" style="margin-bottom:30px"><strong>专题筹备中</strong><span>目前仅有一篇首版阅读示范，非完整经文释义。</span></div>
+  <form class="searchbar" id="search-form" role="search" hidden style="display:none"><input id="search" type="search" aria-label="搜索"></form>
+  <div class="article-grid" style="grid-template-columns:1fr">
+    {%- set items = samples | whereEq("id", "diamond-no-abiding") %}{% include "partials/samples.njk" %}
+  </div>
+  <p id="empty" hidden></p>
+</section>
+<p class="back-to"><a href="{{ '/library.html' | rel(page.url) }}">返回经典藏书阁</a></p>
+{% include "partials/reader-dialog.njk" %}

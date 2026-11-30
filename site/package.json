@@ -1,0 +1,18 @@
+{
+  "name": "tideng-the-enlighten",
+  "version": "0.5.0",
+  "private": true,
+  "description": "提灯 · THE ENLIGHTEN 佛法学习网站（静态站点）",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

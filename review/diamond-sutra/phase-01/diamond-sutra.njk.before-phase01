@@ -1,0 +1,20 @@
+---
+layout: layouts/page.njk
+permalink: /diamond-sutra.html
+title: 《金刚经》现代诠释专题（预留）
+heading: 金刚般若波罗蜜经
+eyebrow: 提灯 · 经典藏书阁 / 第二部 · 预留
+intro: 《金刚经》现代诠释专题正在筹备中。正式文章将沿用《心经》专题的阅读结构，在审核后逐篇发布。
+navKey: library
+noindex: true
+scripts: ["/assets/js/home.js"]
+---
+<section class="wrap narrow" style="padding-top:20px">
+  <div class="pending" style="margin-bottom:30px"><strong>专题筹备中</strong><span>目前仅有一篇首版阅读示范，非完整经文释义。</span></div>
+  <form class="searchbar" id="search-form" role="search" hidden><input id="search" type="search" aria-label="搜索"></form>
+  <div class="article-grid" style="grid-template-columns:1fr">
+    {%- set items = samples | whereEq("id", "diamond-no-abiding") %}{% include "partials/samples.njk" %}
+  </div>
+  <p id="empty" hidden></p>
+</section>
+{% include "partials/reader-dialog.njk" %}

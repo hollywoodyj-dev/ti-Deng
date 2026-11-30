@@ -1,0 +1,18 @@
+{#- 示范文章卡片 + 阅读弹窗内容。变量：items（samples 数组） -#}
+{%- for x in items %}
+<article class="article-card" data-sample data-cat="{{ x.cat }}" data-text="{{ x.title }}{{ x.summary }}{{ x.meaning }}">
+  <small>{{ x.cat }} · 阅读示范</small>
+  <h3>{{ x.title }}</h3>
+  <p>{{ x.summary }}</p>
+  <button class="link" type="button" data-open="{{ x.id }}">阅读全文 →</button>
+</article>
+<template id="tpl-{{ x.id }}">
+  <small style="color:var(--gold)">{{ x.cat }} · 示例文章</small>
+  <h2>{{ x.title }}</h2>
+  <h3>经典或主题引言</h3><div class="note">{{ x.quote }}</div>
+  <h3>出处与说明</h3><p>{{ x.source }}</p>
+  <h3>现代白话与义理导读</h3><p>{{ x.meaning }}</p>
+  <h3>日常觉察练习</h3><p>{{ x.practice }}</p>
+  <p style="font-size:12px;color:var(--muted)">编辑说明：此为网站首版的简短示范，非完整经文释义。正式发布时将增补历史语境、不同传统解释与核实后的参考文献。</p>
+</template>
+{%- endfor %}

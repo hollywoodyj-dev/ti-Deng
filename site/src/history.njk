@@ -1,0 +1,22 @@
+---
+layout: layouts/page.njk
+permalink: /history.html
+title: 佛教历史与思想
+eyebrow: 03 / HISTORY · 04 / WISDOM
+intro: 回到佛陀所处的时代，理解思想如何形成与发展；认识缘起、无我、空性、二谛、慈悲与般若的相互联系。
+navKey: history
+scripts: ["/assets/js/home.js"]
+---
+<section class="wrap narrow" style="padding-top:20px">
+  <div class="section-top"><span class="eyebrow">HISTORY</span><h2>佛教历史与源流</h2><p>回到佛陀所处的时代，理解思想如何形成与发展。</p></div>
+  <div class="pending"><strong>本栏目筹备中</strong><span>内容将在审核后逐步整合，此处不预先撰写。</span></div>
+</section>
+<section class="wrap narrow" id="ideas" style="padding-top:10px">
+  <div class="section-top"><span class="eyebrow">WISDOM</span><h2>佛法核心智慧</h2><p>缘起、无我、空性、二谛、慈悲与般若的相互联系。</p></div>
+  <form class="searchbar" id="search-form" role="search" hidden><input id="search" type="search" aria-label="搜索"></form>
+  <div class="article-grid">
+    {%- set items = samples | whereEq("cat", "核心智慧") %}{% include "partials/samples.njk" %}
+  </div>
+  <p id="empty" hidden></p>
+</section>
+{% include "partials/reader-dialog.njk" %}

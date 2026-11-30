@@ -1,0 +1,51 @@
+---
+# 《金刚经》四卷目录页：由 _data/diamondSutra.js 自动生成 /diamond-sutra/volume-01.html ～ volume-04.html
+layout: layouts/base.njk
+pagination:
+  data: diamondSutra.volumes
+  size: 1
+  alias: vol
+permalink: "/diamond-sutra/{{ vol.slug }}.html"
+eleventyComputed:
+  title: "《金刚经》{{ vol.label }}：{{ vol.title }}（建设中）"
+  description: "《金刚经》现代诠释专题{{ vol.label }}目录（建设中）"
+navKey: library
+status: placeholder
+noindex: true
+---
+{%- set ds = diamondSutra %}
+{%- set arts = collections.diamondSutra or [] %}
+{%- set vi = vol.volume - 1 %}
+{%- set prevVol = ds.volumes[vi - 1] if vi > 0 else null %}
+{%- set nextVol = ds.volumes[vi + 1] if vi + 1 < ds.volumes.length else null %}
+<div class="page-intro">
+  <span class="eyebrow">提灯 · 经典藏书阁 / 《金刚经》 · {{ vol.label }}</span>
+  <h1 style="font-size:clamp(26px,5vw,40px)">{{ vol.title }}</h1>
+  <div><span class="pill status-placeholder">整理中</span><span class="pill">共 {{ vol.count }} {{ vol.unit }}</span></div>
+</div>
+
+<div class="status-banner"><p class="note"><strong>编辑说明：</strong>本卷篇目由内容编辑方逐篇提供，按原稿接入并审核后才会开放阅读。显示「整理中」的篇目尚未接入，不提供链接。</p></div>
+
+<section class="wrap narrow" id="contents" style="padding-top:10px">
+  <div class="section-top"><span class="eyebrow">{{ vol.slug | upper }} · {{ vol.count }}</span><h2>{{ vol.label }} · 目录</h2></div>
+  <ol class="list" style="list-style:none;padding:0;margin:0">
+    {%- for s in vol.slots %}
+    {%- set a = arts | whereEq("data.volume", vol.volume) | whereEq("data.articleNumber", s.n) | first %}
+    <li>
+    {%- if a %}
+      <a class="row-card" href="{{ a.url | rel(page.url) }}"><span class="no">{{ s.n | pad2 }}</span><div><h3>{{ a.data.title or s.label }}</h3><p>{{ s.label }}{% if a.data.subtitle %} · {{ a.data.subtitle }}{% endif %}</p></div><span class="pill status-{{ a.data.status }}">{{ { placeholder: "待提供", draft: "初稿", reviewed: "已审核" }[a.data.status] }}</span></a>
+    {%- else %}
+      <div class="row-card is-pending" aria-disabled="true"><span class="no">{{ s.n | pad2 }}</span><div><h3>{{ s.title or s.label }}</h3><p>{% if s.title %}{{ s.label }} · {{ s.note or "整理中" }}{% else %}{{ vol.label }} · 整理中{% endif %}</p></div><span class="pill status-placeholder">整理中</span></div>
+    {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="wrap narrow" style="padding-top:10px">
+  <nav class="pager" aria-label="上一卷与下一卷">
+    {%- if prevVol %}<a class="prev" href="{{ prevVol.url | rel(page.url) }}" rel="prev"><small>← 上一卷 · {{ prevVol.label }}</small>{{ prevVol.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if nextVol %}<a class="next" href="{{ nextVol.url | rel(page.url) }}" rel="next"><small>下一卷 · {{ nextVol.label }} →</small>{{ nextVol.title }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+  <p class="back-to"><a href="{{ ds.url | rel(page.url) }}#volumes">返回《金刚经》专题目录</a></p>
+</section>

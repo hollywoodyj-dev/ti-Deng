@@ -1,0 +1,36 @@
+--- v10/lamp.css	2026-11-25 15:22:14.688883043 +0000
++++ v11/lamp.css	2026-11-25 15:24:05.020813127 +0000
+@@ -7,7 +7,7 @@
+ .lamp-brand { font: 12px var(--sans); letter-spacing: .3em; color: var(--gold); margin: 0; }
+ .lamp-head h1 { font-size: clamp(30px, 8vw, 44px); font-weight: 500; letter-spacing: .16em; margin: 10px 0 4px; }
+ .lamp-motto { color: var(--muted); margin: 0; letter-spacing: .12em; }
+-.lamp-motto em, .card-motto em { font-style: normal; }
++.lamp-motto em { font-style: normal; }
+ 
+ .lamp-step { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 20px 26px; margin: 24px 0; }
+ .lamp-step h2 { font-size: clamp(21px, 5.4vw, 26px); font-weight: 500; letter-spacing: .06em; margin: 6px 0 18px; outline: none; }
+@@ -46,18 +46,17 @@
+ /* 06 提灯人卡（4:5 竖版，与生成的 PNG 同一版式） */
+ .lamp-card { width: min(360px, 100%); aspect-ratio: 4 / 5; margin: 6px auto 14px; padding: 7% 8% 6%; background: var(--paper); border: 1px solid var(--gold-soft); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--line);
+   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+-.lamp-card picture { width: 62%; display: block; margin: 0 auto 4%; }
++.lamp-card picture { width: 70%; display: block; margin: 0 auto 7%; }
+ .lamp-card img { width: 100%; height: auto; display: block; }
+ .lamp-step .lamp-card p { margin: 0; line-height: 1.6; }
+-.lamp-step .card-brand { font: 11px var(--sans); letter-spacing: .26em; color: var(--gold); margin-bottom: 6% !important; }
+-.card-brand strong { font-weight: 600; }
+-.lamp-step .card-title { font-size: 30px; letter-spacing: .3em; padding-left: .3em; line-height: 1.4; }
++.lamp-step .card-title { font-size: 32px; letter-spacing: .3em; padding-left: .3em; line-height: 1.4; }
+ .card-title strong { font-weight: 600; }
+-.lamp-step .card-name { font-size: 18px; margin-top: 2% !important; overflow-wrap: anywhere; }
+-.lamp-step .card-date { font-size: 13px; color: var(--muted); margin-top: 6% !important; }
+-.lamp-step .card-motto { font-size: 13px; color: var(--gold); letter-spacing: .18em; margin-top: 3% !important; }
++.lamp-step .card-name { font-size: 19px; margin-top: 3% !important; overflow-wrap: anywhere; }
++.lamp-step .card-date { font-size: 14px; color: var(--muted); margin-top: 6% !important; }
+ .lamp-note { font-size: 14px !important; color: var(--muted); }
+ .lamp-actions .btn { min-width: 0; }
++.lamp-step p.source { font-size: 13px; line-height: 1.8; color: var(--muted); }
++.lamp-share-hint { margin-top: 14px !important; }
+ .lamp-share-fallback { margin-top: 16px; text-align: left; }
+ .lamp-share-fallback textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font-size: 14px; line-height: 1.7; resize: vertical; }
+ .lamp-status { min-height: 1.6em; margin-top: 10px !important; }

@@ -1,0 +1,79 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+navKey: home
+scripts: ["/assets/js/home.js"]
+---
+<section class="hero">
+  <div class="halo"></div>
+  <div class="hero-inner">
+    <picture>
+      <source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }} 768w, {{ '/assets/img/tideng-logo-transparent-1200.webp' | rel(page.url) }} 1200w" sizes="(max-width: 1000px) 100vw, 940px">
+      <img class="hero-logo" src="{{ '/assets/img/tideng-logo-transparent-1200.png' | rel(page.url) }}" srcset="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }} 768w, {{ '/assets/img/tideng-logo-transparent-1200.png' | rel(page.url) }} 1200w" sizes="(max-width: 1000px) 100vw, 940px" width="1413" height="916" alt="提灯：水墨人形掌托圆光的品牌标识" fetchpriority="high">
+    </picture>
+    <div class="eyebrow">佛法经典与生命智慧公益学习平台</div>
+    <h1 class="visually-hidden">提灯 · THE ENLIGHTEN · 以法为灯 · 如实照见</h1>
+    <p>不替你寻找答案，只愿与你一起，阅读经典、观察因缘，在日常生活中慢慢照见。</p>
+    <div class="btn-row"><a class="btn" href="{{ '/heart-sutra.html' | rel(page.url) }}">阅读《心经》</a><a class="btn alt" href="{{ '/about.html' | rel(page.url) }}">认识提灯</a></div>
+  </div>
+</section>
+
+<section class="featured wrap" id="heart">
+  <div class="section-top"><span class="eyebrow">FIRST COLLECTION · 般若经典</span><h2>从《心经》开始</h2><p>第一部正式整理的经典 · 玄奘译本为阅读底本</p></div>
+  <div class="featured-inner">
+    <div>
+      <span class="eyebrow">般若波罗蜜多心经</span>
+      <h3>照见五蕴皆空，度一切苦厄</h3>
+      <p>从经文原典进入白话导读、思想语境、逐段解读与日常观照。认识“空”不是虚无，而是对固定自性的重新审视。</p>
+      <a class="btn" href="{{ '/heart-sutra.html' | rel(page.url) }}">进入《心经》专题 →</a>
+    </div>
+    <div class="featured-quote">色即是空<br>空即是色<span>——《般若波罗蜜多心经》</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="library">
+  <div class="section-top"><span class="eyebrow">EXPLORE THE DHARMA</span><h2>从经典走进智慧</h2><p>从一部经典、一个问题开始，循序阅读，自由探索。</p></div>
+  <div class="grid">
+    <a class="card" href="{{ '/library.html' | rel(page.url) }}"><span class="num">01 / SUTRAS</span><h3>经典藏书阁</h3><p>首发《心经》专题，逐步扩充《金刚经》与更多经典的原典及现代解读。</p></a>
+    <a class="card" href="{{ '/library.html' | rel(page.url) }}#treatises"><span class="num">02 / TREATISES</span><h3>论典与修行地图</h3><p>探索《现观庄严论》《瑜伽师地论》中的修道次第与心智体系。</p></a>
+    <a class="card" href="{{ '/history.html' | rel(page.url) }}"><span class="num">03 / HISTORY</span><h3>佛教历史与源流</h3><p>回到佛陀所处的时代，理解思想如何形成与发展。</p></a>
+    <a class="card" href="{{ '/history.html' | rel(page.url) }}#ideas"><span class="num">04 / WISDOM</span><h3>佛法核心智慧</h3><p>缘起、无我、空性、二谛、慈悲与般若的相互联系。</p></a>
+    <a class="card" href="{{ '/practice.html' | rel(page.url) }}"><span class="num">05 / LIFE</span><h3>生活中的佛法</h3><p>从情绪、关系、执着与变化中，练习觉察与慈悲。</p></a>
+    <a class="card" href="{{ '/library.html' | rel(page.url) }}#research"><span class="num">06 / RESEARCH</span><h3>佛学研究室</h3><p>经典版本、传统注疏、学术观点及可查证的参考文献。</p></a>
+  </div>
+</section>
+
+<section class="panel" id="topics">
+  <span class="eyebrow">A LIGHT FOR THE PATH</span>
+  <blockquote>“灯不替人行路，光不替人觉悟。”</blockquote>
+  <p>提灯的现代寄语 · 非佛经原文</p>
+</section>
+
+{#- 2026-11-26 容熙要求加入的亮灯入口；文字取自《成为提灯人 v1.0》 -#}
+<section class="wrap narrow" id="lamp" style="text-align:center">
+  <div class="section-top"><span class="eyebrow">提灯社区</span><h2>成为提灯人</h2><p>提灯人，不是一个头衔，也不代表修行的深浅。</p></div>
+  <a class="btn" href="{{ '/lamp.html' | rel(page.url) }}">开始亮灯</a>
+</section>
+
+<section class="wrap" id="reading">
+  <div class="section-top"><span class="eyebrow">SELECTED READINGS</span><h2>从这里开始阅读</h2><p>首批示范内容 · 后续将逐篇核对原典与参考文献</p></div>
+  <form class="searchbar" id="search-form" role="search"><input id="search" type="search" placeholder="搜索经典、主题或关键词……" aria-label="搜索文章"><button type="submit">搜索</button></form>
+  <div class="filters" role="group" aria-label="按分类筛选">
+    {%- for c in ["全部","经典","核心智慧","日常实践"] %}<button class="filter" type="button" data-cat="{{ c }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+  </div>
+  <div class="article-grid" id="articles">
+    {%- set items = samples %}{% include "partials/samples.njk" %}
+  </div>
+  <p id="empty" hidden style="text-align:center;color:var(--muted)">暂时没有找到匹配内容，试试其他关键词。</p>
+</section>
+
+<section class="wrap about" id="about">
+  <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img class="about-logo" src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498" loading="lazy" alt="提灯选定的水墨人形与圆光标识"></picture>
+  <div>
+    <span class="eyebrow">ABOUT THE ENLIGHTEN</span>
+    <h2>关于提灯</h2>
+    <p>提灯是一项以佛法经典普及、思想溯源与生命智慧学习为目标的公益计划。我们希望以准确的经典出处为基础，以清晰、亲切的现代语言，让不同背景的读者都能自由学习。</p>
+    <p><a class="link" href="{{ '/about.html' | rel(page.url) }}">了解更多 →</a></p>
+  </div>
+</section>
+{% include "partials/reader-dialog.njk" %}

@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+permalink: /404.html
+title: 页面未找到
+eyebrow: 404
+intro: 这一页暂时没有点亮。可以回到首页，或从《心经》专题继续阅读。
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- 404 页可能出现在任意层级的网址下：配置了 SITE_URL 时使用完整网址，最稳妥；
+    未配置时使用相对路径，本地双击预览与子目录部署都可以使用。 -#}
+{%- macro go(p) %}{{ (p | absUrl(site.url)) if site.url else (p | rel(page.url)) }}{% endmacro %}
+<p class="btn-row" style="padding-bottom:60px"><a class="btn" href="{{ go('/index.html') | trim }}">回到首页</a><a class="btn alt" href="{{ go('/heart-sutra.html') | trim }}">《心经》专题</a></p>

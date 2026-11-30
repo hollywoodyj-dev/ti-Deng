@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+permalink: /heart-sutra.html
+title: 《心经》现代诠释专题
+description: 《般若波罗蜜多心经》现代诠释系列：十六篇独立阅读页面，每篇包含经典原文、现代语言解释、历史背景、传统义理、生活诠释与观心手札。
+navKey: heart
+---
+{%- set series = collections.heartSutra %}
+<div class="page-intro">
+  <picture><source type="image/webp" srcset="{{ '/assets/img/tideng-logo-transparent-768.webp' | rel(page.url) }}"><img class="intro-logo" alt="提灯 The Enlighten 正式标识" src="{{ '/assets/img/tideng-logo-transparent-768.png' | rel(page.url) }}" width="768" height="498"></picture>
+  <span class="eyebrow">提灯 · 经典藏书阁 / 第一部</span>
+  <h1>般若波罗蜜多心经</h1>
+  <div class="tags">玄奘译本 · 原典阅读 · 白话导读 · 生命实践</div>
+  <p>短短二百余字，邀请我们重新理解身体、感受、世界与自我：<br>所谓“空”，究竟是在说什么？</p>
+  <div class="btn-row"><a class="btn" href="{{ '/heart-sutra/guide.html' | rel(page.url) }}">先读全经导读</a><a class="btn alt" href="#series">进入系列目录</a></div>
+</div>
+
+<section class="wrap narrow" id="series" style="padding-top:30px">
+  <div class="section-top">
+    <span class="eyebrow">SERIES · 16 ARTICLES</span>
+    <h2>《心经》现代诠释 · 系列目录</h2>
+    <p>共 {{ series.length }} 篇 · 已整合 {{ series | published | length }} 篇 · 其余将在审核后逐篇整合</p>
+  </div>
+  <div class="list">
+    <a class="row-card" href="{{ '/heart-sutra/guide.html' | rel(page.url) }}">
+      <span class="no">导读</span>
+      <div><h3>全经导读：从照见开始</h3><p>经文全文、逐段白话、五把钥匙与观心手札练习 01</p></div>
+      <span class="pill status-draft">编辑初稿</span>
+    </a>
+    {%- for a in series %}
+    {%- set st = a.data.status %}
+    <a class="row-card{{ ' is-pending' if st == 'placeholder' }}" href="{{ a.url | rel(page.url) }}">
+      <span class="no">{{ a.data.number | pad2 }}</span>
+      <div><h3>{{ a.data.title or "第 " + (a.data.number | pad2) + " 篇 · 标题待定" }}</h3>{% if a.data.passage %}<p>{{ a.data.passage }}</p>{% elif st == 'placeholder' %}<p>正文待提供</p>{% endif %}</div>
+      <span class="pill status-{{ st }}">{{ { placeholder: "待提供", draft: "初稿", reviewed: "已审核" }[st] }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap narrow" style="padding-top:10px">
+  <div class="section-top"><span class="eyebrow">HOW TO READ</span><h2>每篇文章的阅读结构</h2><p>经典原文、传统注释与现代诠释分层呈现，便于区分出处。</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+    {%- for s in articleSections %}
+    <div class="card" style="min-height:auto;padding:20px"><span class="num">{{ loop.index | pad2 }}</span><h3 style="font-size:17px;margin:6px 0 0">{{ s.title }}</h3></div>
+    {%- endfor %}
+  </div>
+  <p class="note" style="margin-top:24px"><strong>阅读提示：</strong>以下以通行玄奘汉译本为底本。关于《心经》的梵汉文本关系、形成过程及短本与长本的历史，学界存在讨论；网站不把某一种形成假说当成定论。</p>
+</section>

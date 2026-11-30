@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+navKey: heart
+showProgress: true
+floatJournalHref: "#journal"
+ogType: article
+scripts: ["/assets/js/journal.js"]
+---
+{%- set series = collections.heartSutra %}
+{%- set total = seriesTotal %}
+{%- set idx = number - 1 %}
+{%- set prev = series[idx - 1] if idx > 0 else null %}
+{%- set next = series[idx + 1] if idx + 1 < series.length else null %}
+{%- set statusLabel = { placeholder: "正文待提供", draft: "文字初稿 · 待审核", reviewed: "已审核" }[status] %}
+{%- set displayTitle = title if title else "第 " + (number | pad2) + " 篇（标题待定）" %}
+
+<div class="article-head">
+  <span class="eyebrow">《心经》现代诠释 · 第 {{ number | pad2 }} / {{ total }} 篇</span>
+  <h1>{{ displayTitle }}</h1>
+  {%- if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+  {%- if passage %}<div class="passage">{{ passage }}</div>{% endif %}
+  <div><span class="pill status-{{ status }}">{{ statusLabel }}</span>{% if readingTime %}<span class="pill">约 {{ readingTime }}</span>{% endif %}</div>
+  <ol class="series-dots" aria-label="系列阅读进度">
+    {%- for a in series %}
+    <li><a href="{{ a.url | rel(page.url) }}" class="{{ 'empty' if a.data.status == 'placeholder' }}{{ ' done' if a.data.number < number }}"{% if a.url == page.url %} aria-current="page"{% endif %} title="第 {{ a.data.number | pad2 }} 篇{{ '：' + a.data.title if a.data.title }}">{{ a.data.number }}</a></li>
+    {%- endfor %}
+  </ol>
+</div>
+
+{%- if status != "reviewed" %}
+<div class="status-banner"><p class="note">{% if status == "placeholder" %}<strong>编辑说明：</strong>本篇正文尚未提交。页面已按固定八段结构预留位置，正式内容将在审核后整合，网站不预先撰写或补写。{% else %}<strong>编辑说明：</strong>本篇为文字初稿，经文版本、引文出处与参考文献仍在复核中，不应视为已完成学术校订的版本。{% endif %}</p></div>
+{%- endif %}
+
+<div class="layout">
+  <aside class="toc" aria-label="本篇目录">
+    <strong>本篇目录</strong>
+    <ol>
+      {%- for s in (content | articleToc(sectionMap)) %}
+      <li><a href="#{{ s.id }}">{% if not sectionMap %}{{ loop.index | pad2 }} · {% endif %}{{ s.title }}</a></li>
+      {%- endfor %}
+    </ol>
+  </aside>
+  <article class="content">
+    {%- set preset = journalPresets[journal.preset] if (journal and journal.preset) else null %}
+    {%- set jx = preset if preset else (journal or {}) %}
+    {#- 手札复制开头统一三行（创办人 2026-11-22 决定）：品牌 / 第NN篇｜主题 / 手札。主题取 journal.copyTheme，未填时取标题「：」之前的部分 -#}
+    {%- set copyTheme = (journal.copyTheme if (journal and journal.copyTheme) else title.split("：")[0]) %}
+    {%- set copyHead3 = ["提灯 · THE ENLIGHTEN", "第" + (number | pad2) + "篇｜" + copyTheme, "提灯 · 观心手札"] %}
+    {%- set j = { key: "heart-sutra-" + (number | pad2) + ("-a" if (journal and journal.alsoPreset and not preset) else ""), label: "《心经》第 " + (number | pad2) + " 篇" + ("｜" + journal.title if journal and journal.title else ""), intro: journal.intro if journal else "", blocks: (preset.blocks if preset else (journal.blocks if journal else [])), legacyKey: preset.legacyKey if preset else "", heading: (preset.title if preset else jx.heading) or "", lines: jx.lines or [], mode: jx.mode or "", buttons: jx.buttons or [], footer: jx.footer or "", footerLabel: jx.footerLabel or "", note: jx.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-观心手札" } %}
+    {#- 原稿自带练习时，用 alsoPreset 在下方附上既有练习（如第05篇的「照见五蕴」） -#}
+    {%- set preset2 = journalPresets[journal.alsoPreset] if (journal and journal.alsoPreset and not preset) else null %}
+    {%- set journalHtml %}{% include "partials/journal.njk" %}{% if preset2 %}{% set j = { key: "heart-sutra-" + (number | pad2), label: "《心经》第 " + (number | pad2) + " 篇｜" + preset2.title, intro: "", blocks: preset2.blocks, legacyKey: preset2.legacyKey or "", heading: preset2.title, lines: preset2.lines or [], mode: preset2.mode or "", buttons: preset2.buttons or [], footer: preset2.footer or "", footerLabel: preset2.footerLabel or "", note: preset2.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-" + journal.alsoPreset } %}<div class="journal-extra" id="{{ journal.alsoPreset }}">{% include "partials/journal.njk" %}</div>{% endif %}{% endset %}
+    {{ content | sectionize(journalHtml, page.inputPath, subtitle, sectionMap) | safe }}
+
+    <nav class="pager" aria-label="上一篇与下一篇">
+      {%- if prev %}<a class="prev" href="{{ prev.url | rel(page.url) }}" rel="prev"><small>← 上一篇 · 第 {{ prev.data.number | pad2 }} 篇</small>{{ prev.data.title or "（标题待定）" }}</a>{% else %}<span></span>{% endif %}
+      {%- if next %}<a class="next" href="{{ next.url | rel(page.url) }}" rel="next"><small>下一篇 · 第 {{ next.data.number | pad2 }} 篇 →</small>{{ next.data.title or "（标题待定）" }}</a>{% else %}<span></span>{% endif %}
+    </nav>
+    <p class="back-to"><a href="{{ '/heart-sutra.html' | rel(page.url) }}#series">返回《心经》专题目录</a></p>
+  </article>
+</div>

@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+navKey: library
+showProgress: true
+floatJournalHref: "#journal"
+ogType: article
+scripts: ["/assets/js/journal.js"]
+---
+{#- 《金刚经》文章阅读页（Phase 01 · 2026-11-29）。
+    独立于《心经》的 layouts/article.njk，不修改它；沿用同一套样式类名、八段/原稿章节解析（sectionize、articleToc）、
+    阅读进度条、上一篇/下一篇与「提灯 · 观心手札」表单。
+    手札固定为「只在当前页面编辑」模式：不自动保存、不写入本机存储、不发送到服务器，只提供复制与清空。 -#}
+{%- set ds = diamondSutra %}
+{%- set vol = ds.volumes[volume - 1] %}
+{%- set slot = vol.slots[articleNumber - 1] if vol else null %}
+{%- set series = (collections.diamondSutra or []) | sort(false, false, "data.articleNumber") | sort(false, false, "data.volume") %}
+{%- set volSeries = series | whereEq("data.volume", volume) %}
+{%- set pos = series.indexOf(series | whereEq("url", page.url) | first) %}
+{%- set prev = series[pos - 1] if pos > 0 else null %}
+{%- set next = series[pos + 1] if (pos >= 0 and pos + 1 < series.length) else null %}
+{%- set statusLabel = { placeholder: "正文待提供", draft: "文字初稿 · 待审核", reviewed: "已审核" }[status] %}
+{%- set unitLabel = (slot.label if slot else ("第 " + (articleNumber | pad2) + " 篇")) %}
+{%- set displayTitle = title if title else unitLabel + "（标题待定）" %}
+
+<div class="article-head">
+  <span class="eyebrow">《金刚经》现代诠释 · {{ vol.label if vol else "第" + volume + "卷" }} · {{ unitLabel }}{% if vol %} / {{ vol.count }}{% endif %}</span>
+  <h1>{{ displayTitle }}</h1>
+  {%- if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+  {%- if passage %}<div class="passage">{{ passage }}</div>{% endif %}
+  <div><span class="pill status-{{ status }}">{{ statusLabel }}</span>{% if sourceType and ds.sourceTypes[sourceType] %}<span class="pill">{{ ds.sourceTypes[sourceType] }}</span>{% endif %}{% if readingTime %}<span class="pill">约 {{ readingTime }}</span>{% endif %}</div>
+  {%- if volSeries.length > 1 %}
+  <ol class="series-dots" aria-label="本卷阅读进度">
+    {%- for a in volSeries %}
+    <li><a href="{{ a.url | rel(page.url) }}" class="{{ 'empty' if a.data.status == 'placeholder' }}{{ ' done' if a.data.articleNumber < articleNumber }}"{% if a.url == page.url %} aria-current="page"{% endif %} title="{{ vol.slots[a.data.articleNumber - 1].label if vol }}{{ '：' + a.data.title if a.data.title }}">{{ a.data.articleNumber }}</a></li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+</div>
+
+{%- if status != "reviewed" or not sourceVerified or not editorialReviewed %}
+<div class="status-banner"><p class="note">{% if status == "placeholder" %}<strong>编辑说明：</strong>本篇正文尚未提交。页面只预留位置，正式内容将在审核后接入，网站不预先撰写或补写。{% else %}<strong>编辑说明：</strong>本篇尚未完成审核{% if not sourceVerified %}，经文版本、引文出处与参考文献仍在核实中{% endif %}，不应视为已完成学术校订的版本。{% endif %}</p></div>
+{%- endif %}
+
+<div class="layout">
+  <aside class="toc" aria-label="本篇目录">
+    <strong>本篇目录</strong>
+    <ol>
+      {%- for s in (content | articleToc(sectionMap)) %}
+      <li><a href="#{{ s.id }}">{% if not sectionMap %}{{ loop.index | pad2 }} · {% endif %}{{ s.title }}</a></li>
+      {%- endfor %}
+    </ol>
+  </aside>
+  <article class="content">
+    {%- set jx = journal or {} %}
+    {%- set copyTheme = (jx.copyTheme if jx.copyTheme else (title.split("：")[0] if title else unitLabel)) %}
+    {%- set copyHead3 = ["提灯 · THE ENLIGHTEN", "《金刚经》" + (vol.label if vol else "") + " · " + unitLabel + "｜" + copyTheme, "提灯 · 观心手札"] %}
+    {%- set defaultButtons = [{ action: "copy", label: "复制我的观心手札" }, { action: "clear", label: "清空", secondary: true }] %}
+    {%- set j = { key: "diamond-sutra-" + (volume | pad2) + "-" + (articleNumber | pad2), label: "《金刚经》" + (vol.label if vol else "") + " · " + unitLabel + ("｜" + jx.title if jx.title else ""), intro: jx.intro or "", blocks: jx.blocks or [], legacyKey: "", heading: jx.heading or "", lines: jx.lines or [], mode: "page", buttons: jx.buttons or defaultButtons, footer: jx.footer or "", footerLabel: jx.footerLabel or "", note: jx.note or "此处的文字不会主动上传到网站服务器。如需长期保存，请复制到自己的私人笔记。", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-金刚经-第" + volume + "卷-" + (articleNumber | pad2) + "-观心手札" } %}
+    {%- set journalHtml %}{% include "partials/journal.njk" %}{% endset %}
+    {#- 原稿在手札后还有内容（如「本篇观心偈」）时，正文写 <div data-journal-slot></div>，表单插在该处；否则按惯例插在 journal 一节末尾 -#}
+    {%- set jslot = '<div data-journal-slot></div>' %}
+    {%- if jslot in content %}
+    {{ content | sectionize("", page.inputPath, subtitle, sectionMap) | replace(jslot, journalHtml) | safe }}
+    {%- else %}
+    {{ content | sectionize(journalHtml, page.inputPath, subtitle, sectionMap) | safe }}
+    {%- endif %}
+
+    <nav class="pager" aria-label="上一篇与下一篇">
+      {%- if prev %}<a class="prev" href="{{ prev.url | rel(page.url) }}" rel="prev"><small>← 上一篇 · {{ ds.volumes[prev.data.volume - 1].label }} {{ ds.volumes[prev.data.volume - 1].slots[prev.data.articleNumber - 1].label }}</small>{{ prev.data.title or "（标题待定）" }}</a>{% else %}<span></span>{% endif %}
+      {%- if next %}<a class="next" href="{{ next.url | rel(page.url) }}" rel="next"><small>下一篇 · {{ ds.volumes[next.data.volume - 1].label }} {{ ds.volumes[next.data.volume - 1].slots[next.data.articleNumber - 1].label }} →</small>{{ next.data.title or "（标题待定）" }}</a>{% else %}<span></span>{% endif %}
+    </nav>
+    <p class="back-to"><a href="{{ (vol.url if vol else ds.url) | rel(page.url) }}#contents">返回{{ vol.label if vol else "" }}目录</a> · <a href="{{ ds.url | rel(page.url) }}">《金刚经》专题</a></p>
+  </article>
+</div>

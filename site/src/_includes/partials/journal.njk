@@ -1,0 +1,46 @@
+{#- 观心手札互动表单。需要变量 j：{ key, label, intro, blocks[] }
+    blocks 中每项可以是：
+      { heading: "第二步｜……" }                         小标题
+      { name, label, hint, placeholder, exportLabel }     单个输入框
+      { grid: [ {name, label, ...}, ... ] }               两栏输入框组  -#}
+{%- macro field(f, key) -%}
+<div class="journal-field">
+  <label for="{{ key }}-{{ f.name }}">{{ f.label }}</label>
+  {%- if f.hint %}<span class="hint" id="{{ key }}-{{ f.name }}-hint">{{ f.hint }}</span>{% endif %}
+  <textarea id="{{ key }}-{{ f.name }}" data-field="{{ f.name }}" data-label="{{ f.exportLabel or f.label }}"{% if f.hint %} aria-describedby="{{ key }}-{{ f.name }}-hint"{% endif %}{% if f.placeholder %} placeholder="{{ f.placeholder }}"{% endif %}></textarea>
+</div>
+{%- endmacro -%}
+{%- set blocks = j.blocks if (j.blocks and j.blocks.length) else [{ name: "free", label: "自由书写", exportLabel: "自由书写", hint: "本篇的练习题目尚未提供。你可以先记下阅读时的感受与疑问。", placeholder: "此刻我注意到……" }] %}
+<div class="journal">
+  {%- if j.heading %}<h3 class="journal-title">{{ j.heading }}</h3>{% endif %}
+  {%- for l in j.lines %}<p class="journal-line">{{ l }}</p>{% endfor %}
+  {%- if j.intro %}<p class="journal-intro">{{ j.intro }}</p>{% endif %}
+  <form class="journal-form" data-journal data-key="{{ j.key }}" data-title="{{ j.label }}" data-file="{{ j.file or ('提灯-观心手札-' + j.key) }}"{% if j.legacyKey %} data-legacy="{{ j.legacyKey }}"{% endif %}{% if j.mode %} data-mode="{{ j.mode }}"{% endif %}{% if j.copyHead and j.copyHead.length %} data-copy-head="{{ j.copyHead | join('\n') }}"{% endif %}{% if j.copyEmpty %} data-copy-empty="{{ j.copyEmpty }}"{% endif %} novalidate>
+    {%- for b in blocks %}
+      {%- if b.heading %}<div class="journal-section-title">{{ b.heading }}</div>
+      {%- elif b.grid %}<div class="journal-grid">{% for f in b.grid %}{{ field(f, j.key) }}{% endfor %}</div>
+      {%- else %}{{ field(b, j.key) }}{% endif %}
+    {%- endfor %}
+    {%- if j.mode == "page" %}
+    {%- if j.footer %}<p class="journal-intro">{% if j.footerLabel %}<strong>{{ j.footerLabel }}</strong><br>{% endif %}{{ j.footer }}</p>{% endif %}
+    <div class="journal-actions">
+      {%- for btn in j.buttons %}<button type="button"{% if btn.secondary %} class="secondary"{% endif %} data-action="{{ btn.action }}">{{ btn.label }}</button>{% endfor %}
+    </div>
+    <div class="journal-status" role="status" aria-live="polite" data-status></div>
+    {%- if j.note %}<p class="journal-disclaimer">{{ j.note }}</p>{% endif %}
+    {%- else %}
+    <label class="journal-privacy"><input type="checkbox" data-consent checked>允许在此设备的浏览器中自动保存草稿（仅本机；可随时取消）</label>
+    <div class="journal-actions">
+      <button type="button" data-action="copy">复制手札</button>
+      <button type="button" class="secondary" data-action="download">导出 TXT</button>
+      <button type="button" class="secondary" data-action="print">打印空白模板</button>
+      <button type="button" class="secondary" data-action="clear">清空记录</button>
+    </div>
+    <div class="journal-status" role="status" aria-live="polite" data-status></div>
+    {%- if j.legacyKey %}
+    <p class="journal-disclaimer"><strong>曾在 v0.4 预览版写过这份练习？</strong>旧草稿只能在同一浏览器、同一来源下自动带入，例如都从同一个网址打开，或在 Chrome 中都以本地文件打开。旧版本地文件与新版网站网址属于不同来源，浏览器不允许互相读取；Safari、Firefox 对本地文件的限制也更严格。如果旧内容没有出现，请回到旧版页面，用「复制手札」或「下载 TXT」保存后，再粘贴到这里。</p>
+    {%- endif %}
+    <p class="journal-disclaimer">隐私提示：本练习无需注册，页面不会主动将输入发送至服务器。勾选后仅使用当前浏览器的本地存储保存草稿；共享设备上请取消勾选并清空。清除浏览器数据也会删除草稿。练习属于现代反思工具，不是佛教证悟评估，也不替代心理治疗；如感到不适，可以随时停止。</p>
+    {%- endif %}
+  </form>
+</div>

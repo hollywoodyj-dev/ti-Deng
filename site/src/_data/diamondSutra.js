@@ -33,9 +33,9 @@ const volumes = [
     //   原文逐字保存在 review/diamond-sutra/V01-C01/；Phase 02（容熙 2026-11-29 授权）已接入本地预览：articles/1-01.md
     1: { title: "佛陀所处的印度世界", note: "原稿已收到 · 待审核" },
     // DS-V01-C02：容熙 2026-11-29 在项目中提供全文（v1.0，新撰审阅稿 new-manuscript，sourceVerified false，待审核）；
-    //   原文逐字保存在 review/diamond-sutra/V01-C02/，尚未接入网站（Phase 02 只授权第一章）
+    //   原文逐字保存在 review/diamond-sutra/V01-C02/；Phase 02.1（容熙 2026-11-30 授权）已接入本地预览：articles/1-02.md
     2: { title: "佛陀的根本发现：苦、缘起、无我与解脱", note: "原稿已收到 · 待审核" },
-    // 第三章标题取自 DS-V01-C02 编辑资产记录「下一篇」；正文尚未提供
+    // 第三章标题取自 DS-V01-C02 编辑资产记录「下一篇」；正文尚未提供，只作登记，不自动接入
     3: { title: "从早期佛教到大乘佛教：菩萨理想与般若智慧的兴起" },
   }),
   volume(2, "《金刚经》三十二分逐章现代诠释", 32, "分"),

@@ -1,0 +1,41 @@
+textareas: 7
+counter start: 已填写 0/7（只计算已填写的题数，不代表修行进度）
+counter placed after: 第一卷 · 第一章
+counter after 3: 3
+copy text:
+提灯 · THE ENLIGHTEN
+《金刚经》第一卷 · 第一章｜佛陀所处的印度世界
+提灯 · 观心手札
+
+观照 01｜我所继承的世界观
+测试1
+
+观照 02｜我如何定义自己的价值？
+未填写
+
+观照 03｜我对权威的依赖
+测试3
+
+观照 04｜我正在追寻什么？
+未填写
+
+观照 05｜我相信命运可以改变吗？
+未填写
+
+观照 06｜我对未知的态度
+未填写
+
+观照 07｜从今天开始的修持
+测试7
+status: 已复制到剪贴板
+after clear counter: 0 fields empty: true
+after reload field2: "" counter: 0
+localStorage keys: []
+internal links: 21 broken: []
+broken anchors: []
+overflow 390: 390
+overflow 320: 320
+nav links: ["下一篇 · 第一卷 第二章 →佛陀的根本发现：苦、缘起、无我与解脱 -> 02.html"]
+robots: noindex jsonld: 0
+setItem calls: []
+page errors: []

@@ -28,7 +28,7 @@
       {%- for btn in j.buttons %}<button type="button"{% if btn.secondary %} class="secondary"{% endif %} data-action="{{ btn.action }}">{{ btn.label }}</button>{% endfor %}
     </div>
     <div class="journal-status" role="status" aria-live="polite" data-status></div>
-    {%- if j.saveNote %}<p class="journal-save-note">本页不自动保存，离开或刷新前请先复制。</p>{% endif %}
+    {%- if j.saveNote %}<p class="journal-save-note">本篇观心手札仅在当前页面临时填写，不自动保存。离开或刷新页面前，请先复制你希望保留的内容。</p>{% endif %}
     {%- if j.note %}<p class="journal-disclaimer">{{ j.note }}</p>{% endif %}
     {%- else %}
     <label class="journal-privacy"><input type="checkbox" data-consent checked>允许在此设备的浏览器中自动保存草稿（仅本机；可随时取消）</label>

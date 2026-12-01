@@ -3,6 +3,8 @@ layout: layouts/base.njk
 navKey: heart
 showProgress: true
 floatJournalHref: "#journal"
+floatAutohide: true
+bodyClass: hs-article
 ogType: article
 scripts: ["/assets/js/journal.js"]
 ---
@@ -46,10 +48,10 @@ scripts: ["/assets/js/journal.js"]
     {#- 手札复制开头统一三行（创办人 2026-11-22 决定）：品牌 / 第NN篇｜主题 / 手札。主题取 journal.copyTheme，未填时取标题「：」之前的部分 -#}
     {%- set copyTheme = (journal.copyTheme if (journal and journal.copyTheme) else title.split("：")[0]) %}
     {%- set copyHead3 = ["提灯 · THE ENLIGHTEN", "第" + (number | pad2) + "篇｜" + copyTheme, "提灯 · 观心手札"] %}
-    {%- set j = { key: "heart-sutra-" + (number | pad2) + ("-a" if (journal and journal.alsoPreset and not preset) else ""), label: "《心经》第 " + (number | pad2) + " 篇" + ("｜" + journal.title if journal and journal.title else ""), intro: journal.intro if journal else "", blocks: (preset.blocks if preset else (journal.blocks if journal else [])), legacyKey: preset.legacyKey if preset else "", heading: (preset.title if preset else jx.heading) or "", lines: jx.lines or [], mode: jx.mode or "", buttons: jx.buttons or [], footer: jx.footer or "", footerLabel: jx.footerLabel or "", note: jx.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-观心手札" } %}
+    {%- set j = { key: "heart-sutra-" + (number | pad2) + ("-a" if (journal and journal.alsoPreset and not preset) else ""), label: "《心经》第 " + (number | pad2) + " 篇" + ("｜" + journal.title if journal and journal.title else ""), intro: journal.intro if journal else "", blocks: (preset.blocks if preset else (journal.blocks if journal else [])), legacyKey: preset.legacyKey if preset else "", heading: (preset.title if preset else jx.heading) or "", lines: jx.lines or [], mode: jx.mode or "", buttons: jx.buttons or [], footer: jx.footer or "", footerLabel: jx.footerLabel or "", note: jx.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-观心手札", uiHint: journal.uiHint if journal else "", saveNote: not (journal and journal.noSaveNote) } %}
     {#- 原稿自带练习时，用 alsoPreset 在下方附上既有练习（如第05篇的「照见五蕴」） -#}
     {%- set preset2 = journalPresets[journal.alsoPreset] if (journal and journal.alsoPreset and not preset) else null %}
-    {%- set journalHtml %}{% include "partials/journal.njk" %}{% if preset2 %}{% set j = { key: "heart-sutra-" + (number | pad2), label: "《心经》第 " + (number | pad2) + " 篇｜" + preset2.title, intro: "", blocks: preset2.blocks, legacyKey: preset2.legacyKey or "", heading: preset2.title, lines: preset2.lines or [], mode: preset2.mode or "", buttons: preset2.buttons or [], footer: preset2.footer or "", footerLabel: preset2.footerLabel or "", note: preset2.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-" + journal.alsoPreset } %}<div class="journal-extra" id="{{ journal.alsoPreset }}">{% include "partials/journal.njk" %}</div>{% endif %}{% endset %}
+    {%- set journalHtml %}{% include "partials/journal.njk" %}{% if preset2 %}{% set j = { key: "heart-sutra-" + (number | pad2), label: "《心经》第 " + (number | pad2) + " 篇｜" + preset2.title, intro: "", blocks: preset2.blocks, legacyKey: preset2.legacyKey or "", heading: preset2.title, lines: preset2.lines or [], mode: preset2.mode or "", buttons: preset2.buttons or [], footer: preset2.footer or "", footerLabel: preset2.footerLabel or "", note: preset2.note or "", copyHead: copyHead3, copyEmpty: "未填写", file: "提灯-心经-第" + (number | pad2) + "篇-" + journal.alsoPreset, saveNote: true } %}{% if journal.alsoPresetIntro %}<p class="journal-extra-title">{{ journal.alsoPresetIntro }}</p>{% endif %}<div class="journal-extra" id="{{ journal.alsoPreset }}">{% include "partials/journal.njk" %}</div>{% endif %}{% endset %}
     {{ content | sectionize(journalHtml, page.inputPath, subtitle, sectionMap) | safe }}
 
     <nav class="pager" aria-label="上一篇与下一篇">

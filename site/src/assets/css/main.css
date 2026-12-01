@@ -261,6 +261,32 @@ a.row-card:hover { border-color: var(--gold-soft); color: inherit; }
 }
 .tags { font-size: 12px; color: var(--gold); }
 .chapter th:first-child, .chapter td:first-child { white-space: nowrap; }
+/* 第三批 R11/M2（2026-12-01）：《心经》文章页在手机宽度下表格第一栏允许换行，避免右栏被挤成窄条 */
+@media (max-width: 560px) { .hs-article .chapter th:first-child, .hs-article .chapter td:first-child { white-space: normal; } }
+/* 第三批 R10：阅读页的浮动手札按钮在手机上向下滚动时隐藏；获得键盘焦点时始终显示 */
+@media (max-width: 780px) {
+  .float-journal[data-autohide] { transition: transform .25s ease, opacity .25s ease; }
+  .float-journal.is-hidden { transform: translateY(160%); opacity: 0; pointer-events: none; }
+  .float-journal.is-hidden:focus, .float-journal.is-hidden:focus-visible { transform: none; opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .float-journal[data-autohide] { transition: none; } }
+/* 第三批 R4：第16篇全十六篇列表的标题链接 */
+.hs-article .chapter dt a { color: inherit; text-decoration: underline; text-decoration-color: #b39a6d; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hs-article .chapter dt a:hover { color: #7d5f36; }
+/* 第三批 R6/R7/R8：手札界面提示 */
+.journal-save-note, .journal-ui-hint { font-size: 14px; color: var(--muted, #6b6b6b); margin: 8px 0 0; }
+.journal-extra-title { margin: 34px 0 -6px; font-size: 15px; color: var(--gold, #a8834a); font-weight: 600; letter-spacing: .04em; }
+/* 全经导读 v1.1（2026-12-01）：七关键词表。桌面为表格；手机宽度改为纵向卡片。
+   同一份表格标记，不重复输出内容；保留 ARIA 表格角色，栏名以 CSS 生成文字显示，并设为不朗读（屏幕阅读器仍读表头）。 */
+@media (max-width: 560px) {
+  .keyword-table, .keyword-table tbody, .keyword-table tr, .keyword-table th, .keyword-table td { display: block; width: 100%; }
+  .keyword-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .keyword-table tr { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 12px; padding: 12px 14px; background: #fffdf8; }
+  .keyword-table th[scope="row"] { background: none; border: 0; padding: 0 0 6px; font-size: 17px; white-space: normal; }
+  .keyword-table td { border: 0; padding: 4px 0; white-space: normal; }
+  .keyword-table td::before { content: attr(data-label) "："; content: attr(data-label) "：" / ""; display: block; font-size: 12px; color: var(--muted, #6b6b6b); letter-spacing: .04em; }
+  .keyword-table td + td { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 8px; }
+}
 
 /* ---------- 原稿中的结构图、模型与摘要（纯文字样式，无图片） ---------- */
 .flow { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 0; counter-reset: flow; }

@@ -47,7 +47,7 @@
   <div style="margin-top:10px">© {{ site.year }} 提灯 · 网站预览版，尚未正式上线</div>
 </footer>
 {%- if not hideFloatJournal %}
-<a class="float-journal" href="{{ (floatJournalHref or '/journal.html') | rel(page.url) }}">✦ 观心手札</a>
+<a class="float-journal" href="{{ (floatJournalHref or '/journal.html') | rel(page.url) }}"{% if floatAutohide %} data-autohide{% endif %}>✦ 观心手札</a>
 {%- endif %}
 <script src="{{ '/assets/js/site.js' | rel(page.url) }}" defer></script>
 {%- for s in scripts %}<script src="{{ s | rel(page.url) }}" defer></script>{% endfor %}

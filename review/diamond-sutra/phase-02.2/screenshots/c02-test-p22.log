@@ -1,0 +1,47 @@
+textareas: 9
+counter start: 已填写 0/9（只计算已填写的题数，不代表修行进度）
+counter placed after: 第一卷 · 第二章｜苦、缘起、无我与解脱
+counter after 3: 3
+copy text:
+提灯 · THE ENLIGHTEN
+《金刚经》第一卷 · 第二章｜佛陀的根本发现：苦、缘起、无我与解脱
+提灯 · 观心手札
+
+观照 01｜如实认识我的苦
+测试1
+
+观照 02｜照见无常
+未填写
+
+观照 03｜观察苦的条件
+未填写
+
+观照 04｜观察我的渴爱
+未填写
+
+观照 05｜照见我的执取
+测试5
+
+观照 06｜认识我所认定的自己
+未填写
+
+观照 07｜第一支箭与第二支箭
+未填写
+
+观照 08｜我所追求的解脱
+未填写
+
+观照 09｜今天可以改变的一个因缘
+测试9
+status: 已复制到剪贴板
+after clear counter: 0 fields empty: true
+after reload field2: "" counter: 0
+localStorage keys: []
+internal links: 21 broken: []
+broken anchors: []
+overflow 390: 390
+overflow 320: 320
+nav links: ["← 上一篇 · 第一卷 第一章佛陀所处的印度世界 -> 01.html"]
+robots: noindex jsonld: 0
+setItem calls: []
+page errors: []

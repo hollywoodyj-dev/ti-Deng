@@ -19,7 +19,7 @@ navKey: heart
   <div class="section-top">
     <span class="eyebrow">SERIES · 16 ARTICLES</span>
     <h2>《心经》现代诠释 · 系列目录</h2>
-    <p>共 {{ series.length }} 篇 · 已整合 {{ series | published | length }} 篇 · 其余将在审核后逐篇整合</p>
+    <p>共 {{ series.length }} 篇 · 已全部整合 · 均为初稿，待逐篇审核</p>
   </div>
   <div class="list">
     <a class="row-card" href="{{ '/heart-sutra/guide.html' | rel(page.url) }}">
@@ -39,7 +39,7 @@ navKey: heart
 </section>
 
 <section class="wrap narrow" style="padding-top:10px">
-  <div class="section-top"><span class="eyebrow">HOW TO READ</span><h2>每篇文章的阅读结构</h2><p>经典原文、传统注释与现代诠释分层呈现，便于区分出处。</p></div>
+  <div class="section-top"><span class="eyebrow">HOW TO READ</span><h2>每篇文章的阅读结构</h2><p>每篇保留原稿章节，并在章节旁以小标签标示所属模块（如经典原文、传统佛教义理、现代生活诠释等）。</p></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
     {%- for s in articleSections %}
     <div class="card" style="min-height:auto;padding:20px"><span class="num">{{ loop.index | pad2 }}</span><h3 style="font-size:17px;margin:6px 0 0">{{ s.title }}</h3></div>

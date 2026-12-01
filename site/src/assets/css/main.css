@@ -261,6 +261,21 @@ a.row-card:hover { border-color: var(--gold-soft); color: inherit; }
 }
 .tags { font-size: 12px; color: var(--gold); }
 .chapter th:first-child, .chapter td:first-child { white-space: nowrap; }
+/* 第三批 R11/M2（2026-12-01）：《心经》文章页在手机宽度下表格第一栏允许换行，避免右栏被挤成窄条 */
+@media (max-width: 560px) { .hs-article .chapter th:first-child, .hs-article .chapter td:first-child { white-space: normal; } }
+/* 第三批 R10：阅读页的浮动手札按钮在手机上向下滚动时隐藏；获得键盘焦点时始终显示 */
+@media (max-width: 780px) {
+  .float-journal[data-autohide] { transition: transform .25s ease, opacity .25s ease; }
+  .float-journal.is-hidden { transform: translateY(160%); opacity: 0; pointer-events: none; }
+  .float-journal.is-hidden:focus, .float-journal.is-hidden:focus-visible { transform: none; opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .float-journal[data-autohide] { transition: none; } }
+/* 第三批 R4：第16篇全十六篇列表的标题链接 */
+.hs-article .chapter dt a { color: inherit; text-decoration: underline; text-decoration-color: #b39a6d; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hs-article .chapter dt a:hover { color: #7d5f36; }
+/* 第三批 R6/R7/R8：手札界面提示 */
+.journal-save-note, .journal-ui-hint { font-size: 14px; color: var(--muted, #6b6b6b); margin: 8px 0 0; }
+.journal-extra-title { margin: 34px 0 -6px; font-size: 15px; color: var(--gold, #a8834a); font-weight: 600; letter-spacing: .04em; }
 
 /* ---------- 原稿中的结构图、模型与摘要（纯文字样式，无图片） ---------- */
 .flow { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 0; counter-reset: flow; }

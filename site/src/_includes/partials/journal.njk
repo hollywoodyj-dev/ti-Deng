@@ -15,6 +15,7 @@
   {%- if j.heading %}<h3 class="journal-title">{{ j.heading }}</h3>{% endif %}
   {%- for l in j.lines %}<p class="journal-line">{{ l }}</p>{% endfor %}
   {%- if j.intro %}<p class="journal-intro">{{ j.intro }}</p>{% endif %}
+  {%- if j.uiHint %}<p class="journal-ui-hint">{{ j.uiHint }}</p>{% endif %}
   <form class="journal-form" data-journal data-key="{{ j.key }}" data-title="{{ j.label }}" data-file="{{ j.file or ('提灯-观心手札-' + j.key) }}"{% if j.legacyKey %} data-legacy="{{ j.legacyKey }}"{% endif %}{% if j.mode %} data-mode="{{ j.mode }}"{% endif %}{% if j.copyHead and j.copyHead.length %} data-copy-head="{{ j.copyHead | join('\n') }}"{% endif %}{% if j.copyEmpty %} data-copy-empty="{{ j.copyEmpty }}"{% endif %} novalidate>
     {%- for b in blocks %}
       {%- if b.heading %}<div class="journal-section-title">{{ b.heading }}</div>
@@ -27,6 +28,7 @@
       {%- for btn in j.buttons %}<button type="button"{% if btn.secondary %} class="secondary"{% endif %} data-action="{{ btn.action }}">{{ btn.label }}</button>{% endfor %}
     </div>
     <div class="journal-status" role="status" aria-live="polite" data-status></div>
+    {%- if j.saveNote %}<p class="journal-save-note">本页不自动保存，离开或刷新前请先复制。</p>{% endif %}
     {%- if j.note %}<p class="journal-disclaimer">{{ j.note }}</p>{% endif %}
     {%- else %}
     <label class="journal-privacy"><input type="checkbox" data-consent checked>允许在此设备的浏览器中自动保存草稿（仅本机；可随时取消）</label>

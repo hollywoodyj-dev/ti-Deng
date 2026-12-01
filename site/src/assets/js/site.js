@@ -30,4 +30,21 @@
     }, { rootMargin: "-20% 0px -70% 0px" });
     map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   }
+  // 第三批 R10（2026-12-01）：阅读页浮动手札按钮在手机上向下滚动时隐藏，向上滚动或接近页尾时显示
+  const fab = document.querySelector(".float-journal[data-autohide]");
+  if (fab && window.matchMedia) {
+    const mq = window.matchMedia("(max-width: 780px)");
+    let lastY = window.scrollY, pending = false;
+    const onScroll = () => {
+      pending = false;
+      const y = window.scrollY;
+      const nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+      if (!mq.matches || nearEnd || y < 120) fab.classList.remove("is-hidden");
+      else if (y > lastY + 6) fab.classList.add("is-hidden");
+      else if (y < lastY - 6) fab.classList.remove("is-hidden");
+      lastY = y;
+    };
+    addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener("resize", onScroll);
+  }
 })();
